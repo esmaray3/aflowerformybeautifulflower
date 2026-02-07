@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You, My Rose 🌹</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  background: radial-gradient(circle at top, #ffb6c1, #1a0b14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: "Poppins", sans-serif;
+}
+
+/* soft animated glow */
+body::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, #ff5f9e, #ffc371, #ff5f9e);
+  animation: glow 12s linear infinite;
+  opacity: 0.15;
+}
+
+@keyframes glow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.card {
+  position: relative;
+  max-width: 500px;
+  padding: 50px 45px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px);
+  border-radius: 28px;
+  text-align: center;
+  color: #fff;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+  animation: appear 2s ease;
+  z-index: 2;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 3rem;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.rose {
+  font-size: 4.5rem;
+  margin: 20px 0;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+
+p {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  margin: 12px 0;
+  font-weight: 300;
+}
+
+.signature {
+  margin-top: 25px;
+  font-style: italic;
+  opacity: 0.9;
+}
+
+/* floating petals */
+.petal {
+  position: absolute;
+  top: -20px;
+  font-size: 20px;
+  animation: fall linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Happy Rose Day</h1>
+  <div class="rose">🌹</div>
+  <p>
+    Some roses fade.<br>
+    Some stories end.
+  </p>
+  <p>
+    But my choice of you<br>
+    blooms quietly — every single day.
+  </p>
+  <p class="signature">
+    Always yours,<br>
+    🤍
+  </p>
+</div>
+
+<script>
+function createPetal() {
+  const petal = document.createElement("div");
+  petal.className = "petal";
+  petal.innerHTML = "🌸";
+  petal.style.left = Math.random() * 100 + "vw";
+  petal.style.animationDuration = Math.random() * 4 + 6 + "s";
+  petal.style.fontSize = Math.random() * 10 + 14 + "px";
+  document.body.appendChild(petal);
+
+  setTimeout(() => petal.remove(), 10000);
+}
+
+setInterval(createPetal, 400);
+</script>
+
+</body>
+</html>
